@@ -115,7 +115,7 @@ function confetti(n = 90) {
 /* =====================================================================
    SCREENS
    ===================================================================== */
-const GOOD_OUTFIT = { top: "shirt", bottom: "chinos", feet: "sneakers", badge: "lanyard", tie: "tie" };
+const GOOD_OUTFIT = { top: "shirt", bottom: "chinos", feet: "sneakers", badge: "lanyard" };
 
 function titleScreen() {
   app.innerHTML = `<div class="title-wrap">
@@ -225,7 +225,7 @@ function choiceLevel(L) {
 /* ---- dress-up ------------------------------------------------- */
 function dressLevel(L) {
   const outfit = {};
-  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Hats and extras", ["head", "neck", "tie", "badge", "face"]], ["Religious and modest wear", "modest"]];
+  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Hats and extras", ["head", "neck", "tie", "badge", "face", "eyes", "undies"]], ["Religious and modest wear", "modest"]];
   const inGroup = (w, slots) => slots === "modest" ? w.group === "modest" : !w.group && slots.includes(w.slot);
   const thumb = w => `<svg viewBox="${w.thumb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${w.svg({ skin: state.look.skin })}</svg>`;
   app.innerHTML = chrome(L) + `<p>${esc(L.prompt)}</p>
