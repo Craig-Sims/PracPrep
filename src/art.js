@@ -154,7 +154,7 @@ const WARDROBE = [
       <path d="M352 300 C330 -40 750 -40 728 300" fill="none" stroke="#E0389A" stroke-width="24" stroke-linecap="round"/>
       <rect x="320" y="238" width="86" height="134" rx="34" fill="#E0389A" ${STROKE}/>
       <rect x="676" y="238" width="86" height="134" rx="34" fill="#E0389A" ${STROKE}/>` },
-  { id: "lanyard", slot: "neck", name: "School lanyard", ok: true, thumb: [440, 430, 200, 340],
+  { id: "lanyard", slot: "badge", name: "School lanyard", ok: true, thumb: [440, 430, 200, 340],
     svg: () => `<path d="M506 456 L528 640 M578 456 L556 640" stroke="#2F6FDE" stroke-width="12" stroke-linecap="round"/>
       <rect x="496" y="636" width="92" height="112" rx="10" fill="#fff" ${STROKE}/>
       <rect x="496" y="636" width="92" height="26" rx="6" fill="#2F6FDE" stroke="${INK}" stroke-width="5"/>
@@ -165,9 +165,79 @@ const WARDROBE = [
     svg: () => `<path d="M500 458 Q510 600 542 640 Q574 600 584 458" fill="none" stroke="${INK}" stroke-width="24" stroke-linecap="round"/>
       <path d="M500 458 Q510 600 542 640 Q574 600 584 458" fill="none" stroke="#F5B800" stroke-width="14" stroke-linecap="round" stroke-dasharray="14 8"/>
       <circle cx="542" cy="672" r="44" fill="#F5B800" ${STROKE}/>
-      <text x="542" y="694" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="60" fill="${INK}">$</text>` }
+      <text x="542" y="694" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="60" fill="${INK}">$</text>` },
+  /* ---- religious and modest wear (all appropriate) ---- */
+  ...["#1F3A68:Navy", "#1A7F86:Teal", "#B9657F:Rose"].map(c => { const [col, nm] = c.split(":"); return {
+    id: "hijab-" + nm.toLowerCase(), slot: "head", group: "modest", name: `Hijab (${nm.toLowerCase()})`, ok: true, thumb: [290, 80, 490, 570],
+    covers: true,
+    svg: () => `<path fill-rule="evenodd" d="${smooth([[535, 92], [646, 108], [718, 186], [742, 300], [726, 404], [700, 466], [770, 530], [756, 600], [650, 630], [535, 638], [420, 630], [314, 600], [300, 530], [370, 466], [344, 404], [328, 300], [352, 186], [424, 108]])} M411 300 a124 128 0 1 0 248 0 a124 128 0 1 0 -248 0 Z" fill="${col}" ${STROKE}/>
+      <ellipse cx="535" cy="300" rx="134" ry="138" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="12"/>
+      <path d="M380 500 Q535 580 690 500 M352 420 Q370 500 440 560 M600 150 Q690 200 712 300" fill="none" stroke="${INK}" stroke-width="4" stroke-opacity=".4"/>` }; }),
+  { id: "turban", slot: "head", group: "modest", name: "Turban / patka", ok: true, covers: true, thumb: [320, -20, 430, 300],
+    svg: () => `<path d="${smooth([[374, 262], [350, 150], [398, 48], [480, 4], [592, 4], [672, 48], [720, 150], [698, 262], [620, 218], [535, 206], [450, 218]])}" fill="#1A7F86" ${STROKE}/>
+      <path d="M376 200 Q540 90 700 196 M396 120 Q540 30 690 112 M450 52 Q540 14 626 50" fill="none" stroke="${INK}" stroke-width="5" stroke-opacity=".55"/>` },
+  { id: "kippah", slot: "head", group: "modest", name: "Kippah", ok: true, thumb: [420, -40, 240, 120],
+    svg: () => `<path d="M458 44 Q540 -26 622 44 Q540 30 458 44 Z" fill="#1F3A68" ${STROKE}/>
+      <path d="M480 30 Q540 14 600 30" fill="none" stroke="#F5B800" stroke-width="5"/>` },
+  { id: "blouse", slot: "top", group: "modest", name: "Long-sleeve top", ok: true, thumb: [230, 430, 620, 450],
+    svg: () => `<path d="${smooth(TEE_LONG)}" fill="#F2EEE6" ${STROKE}/>
+      <path d="M500 452 Q542 492 584 452" fill="none" ${STROKE}/>
+      ${[540, 610, 680, 750].map(y => `<circle cx="542" cy="${y}" r="6" fill="#B9657F" stroke="${INK}" stroke-width="3"/>`).join("")}
+      <path d="M264 806 L324 830 M820 806 L760 830" stroke="${INK}" stroke-width="4"/>` },
+  { id: "longskirt", slot: "bottom", group: "modest", name: "Ankle-length skirt", ok: true, thumb: [310, 770, 460, 600],
+    svg: () => `<path d="M404 792 L676 792 L748 1318 Q540 1348 332 1318 Z" fill="#6B4C7A" ${STROKE}/>
+      <path d="M404 824 L676 824" stroke="${INK}" stroke-width="5"/>
+      <path d="M470 840 L420 1320 M540 840 L540 1334 M610 840 L660 1320" stroke="#57396A" stroke-width="6"/>` },
+  { id: "abaya", slot: "full", group: "modest", name: "Abaya / long tunic", ok: true, thumb: [230, 430, 620, 930],
+    svg: () => `<path d="${smooth(sym([[542, 478], [500, 452, 1], [440, 462], [398, 482], [372, 510], [356, 560], [330, 640], [302, 720], [276, 780], [252, 822, 1], [322, 846, 1], [360, 760], [398, 676], [436, 590, 1], [412, 820], [374, 1100], [338, 1330, 1], [542, 1340]], 542))}" fill="#2C2C3E" ${STROKE}/>
+      <path d="M500 452 Q542 500 584 452" fill="none" stroke="#F5B800" stroke-width="7"/>
+      <path d="M542 500 L542 1336" stroke="#F5B800" stroke-width="5"/>
+      <path d="M258 812 L324 838 M826 812 L760 838" stroke="#F5B800" stroke-width="8"/>` },
+  /* ---- more extras ---- */
+  { id: "tie", slot: "tie", name: "Tie", ok: true, thumb: [470, 450, 144, 330],
+    svg: () => `<path d="M526 468 L558 468 L564 502 L520 502 Z" fill="#C9961F" ${STROKE}/>
+      <path d="M520 502 L564 502 L582 724 L542 766 L502 724 Z" fill="#F5B800" ${STROKE}/>
+      <path d="M516 560 L572 540 M512 620 L576 600 M508 680 L580 660" stroke="#1F3A68" stroke-width="9"/>` },
+  { id: "conebra", slot: "top", name: "Pop diva cone bra", ok: false, thumb: [380, 430, 330, 420],
+    reaction: "The Year 10s have stopped learning. They're just staring.",
+    svg: (c) => `${torsoSkin(c.skin)}
+      <path d="M470 462 L478 530 M614 462 L606 530" stroke="${INK}" stroke-width="7"/>
+      <path d="${smooth(sym([[542, 588], [452, 566, 1], [440, 650], [430, 730], [418, 812, 1], [542, 820]], 542))}" fill="#E8B33C" ${STROKE}/>
+      <path d="M470 640 L614 640 M466 690 L618 690 M460 740 L624 740" stroke="#B8862B" stroke-width="5"/>
+      ${[488, 596].map(x => `<circle cx="${x}" cy="566" r="54" fill="#F5C84C" ${STROKE}/>
+        <path d="M${x} 566 m-40 0 a40 40 0 1 1 80 0 a30 30 0 1 1 -60 0 a20 20 0 1 1 40 0 a10 10 0 1 1 -20 0" fill="none" stroke="#B8862B" stroke-width="5"/>
+        <circle cx="${x}" cy="566" r="9" fill="#fff" ${STROKE}/>`).join("")}` },
+  { id: "singlet", slot: "top", name: "Footy singlet", ok: false, thumb: [380, 430, 330, 440],
+    reaction: "Wrong code, wrong venue, wrong everything.",
+    svg: () => `<path d="${smooth(sym([[542, 524], [502, 456, 1], [458, 458, 1], [448, 540], [438, 594], [426, 700], [412, 848, 1], [542, 862]], 542))}" fill="#1F3A68" ${STROKE}/>
+      <path d="M432 640 L652 640 M428 700 L656 700" stroke="#F5B800" stroke-width="26"/>
+      <text x="542" y="800" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="80" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">9</text>` },
+  { id: "glamrock", slot: "full", name: "Glam rock leathers", ok: false, thumb: [230, 430, 620, 950],
+    reaction: "Studded leather in 34 degrees. You're sweating, squeaking and scaring the pre-primaries.",
+    svg: () => `<path d="${smooth(PANTS)}" fill="#1B1B1B" ${STROKE}/>
+      <path d="${smooth(TEE_LONG)}" fill="#262626" ${STROKE}/>
+      <path d="M500 452 L470 560 L542 600 L614 560 L584 452" fill="#C0C0C0" ${STROKE}/>
+      <path d="M520 630 L570 630 L540 690 L580 690 L500 780 L524 708 L494 708 Z" fill="#F5B800" ${STROKE}/>
+      ${[[388, 488], [412, 470], [672, 470], [696, 488]].map(([x, y]) => `<path d="M${x - 14} ${y + 12} L${x} ${y - 30} L${x + 14} ${y + 12} Z" fill="#C0C0C0" stroke="${INK}" stroke-width="4"/>`).join("")}
+      ${[880, 960, 1040, 1120, 1200].map(y => `<circle cx="400" cy="${y}" r="7" fill="#C0C0C0" stroke="${INK}" stroke-width="3"/><circle cx="680" cy="${y}" r="7" fill="#C0C0C0" stroke="${INK}" stroke-width="3"/>`).join("")}` },
+  { id: "facepaint", slot: "face", name: "Rock star face paint", ok: false, thumb: [400, 170, 280, 220],
+    reaction: "Your Year 4s now believe you're a demon. Parent emails are incoming.",
+    svg: () => { const star = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return `${(cx + q * Math.cos(a)).toFixed(1)} ${(cy + q * Math.sin(a)).toFixed(1)}`; }).join(" L");
+      return `<path d="M${star(592, 262, 74, 40)} Z" fill="none" stroke="${INK}" stroke-width="22" stroke-linejoin="round"/>
+      <path d="M${star(592, 262, 74, 40)} Z" fill="none" stroke="#C9C9D6" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M452 186 L428 254 L450 256 L424 336 L478 240 L456 238 L474 186 Z" fill="#F5B800" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`; } },
+  { id: "platforms", slot: "feet", name: "Platform boots", ok: false, thumb: [250, 1160, 590, 360],
+    reaction: "You're now 15cm taller and completely unable to run in a fire drill.",
+    svg: () => pair(`<path d="${smooth([[362, 1214, 1], [470, 1214, 1], [468, 1330], [462, 1444, 1], [292, 1448, 1], [280, 1420], [298, 1394], [352, 1362], [362, 1320]])}" fill="#1B1B1B" ${STROKE}/>
+      <path d="M286 1446 L466 1446 L466 1506 L286 1506 Z" fill="#C0C0C0" ${STROKE}/>
+      <path d="M380 1250 L452 1250 M380 1290 L452 1290" stroke="#C0C0C0" stroke-width="6"/>`) },
+  { id: "budgies", slot: "bottom", name: "Budgie smugglers", ok: false, thumb: [370, 770, 340, 220],
+    reaction: "The PE teacher asked if you're lost.",
+    svg: (c) => `${thighSkin(c.skin, 828)}
+      <path d="M402 792 L678 792 L672 834 Q600 850 541 902 Q480 850 408 834 Z" fill="#1F3A68" ${STROKE}/>
+      <path d="M404 812 L676 812" stroke="#F5B800" stroke-width="10"/>` }
 ];
-const SLOT_ORDER = ["bottom", "top", "full", "neck", "feet", "head"];
+const SLOT_ORDER = ["bottom", "top", "full", "tie", "badge", "neck", "feet", "face", "head"];
 const SLOT_LABELS = { top: "Tops", bottom: "Bottoms", full: "Tops", feet: "Shoes", head: "Hats and extras", neck: "Hats and extras" };
 
 function outfitSVG(outfit, ctx) {
@@ -238,4 +308,18 @@ function phoneSVG(expr) {
     <rect x="74" y="36" width="92" height="160" rx="8" fill="#EAF2FF" stroke="${INK}" stroke-width="4"/>
     <text x="120" y="136" text-anchor="middle" font-size="64">${emoji}</text>
     <circle cx="120" cy="210" r="8" fill="#fff"/></svg>`;
+}
+
+/* ---- facial hair (drawn in the chosen hair colour) ------------- */
+const FACIAL = ["None", "Stubble", "Moustache", "Beard"];
+function facialSVG(look) {
+  const f = look.facial || "None", col = look.hair;
+  if (f === "None") return "";
+  const tache = `<path d="M478 334 Q510 314 537 330 Q564 314 598 334 Q590 352 560 344 Q537 338 514 344 Q486 352 478 334 Z" fill="${col}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  if (f === "Moustache") return tache;
+  if (f === "Stubble") {
+    let d = ""; for (let i = 0; i < 90; i++) { const a = Math.PI * (0.08 + 0.84 * ((i * 37) % 90) / 90), rr = 105 + ((i * 53) % 30); d += `<circle cx="${(537 - rr * 1.22 * Math.cos(a)).toFixed(1)}" cy="${(300 + rr * Math.sin(a)).toFixed(1)}" r="3.2"/>`; }
+    return `<g fill="${col}" opacity=".55">${d}</g>`;
+  }
+  return `<path fill-rule="evenodd" d="M408 268 C410 330 430 392 478 430 C500 448 520 456 537 458 C556 456 578 448 598 430 C646 392 664 330 666 268 C650 300 630 324 600 334 C580 322 560 318 537 326 C514 318 494 322 474 334 C444 324 424 300 408 268 Z M495 356 Q537 392 579 356 Q537 342 495 356 Z" fill="${col}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
 }

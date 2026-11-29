@@ -165,3 +165,5 @@ button{font-family:inherit}
   @page{size:landscape;margin:8mm}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pill{border:3px solid var(--ink);border-radius:999px;padding:8px 14px;background:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.pill[aria-pressed="true"]{background:var(--blue);color:#fff}

@@ -35,8 +35,8 @@ async function initArt() {
   BASE = grab(a); MAP = grab(b);
 }
 const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-function charCanvas(look = state.look) {
-  const key = look.skin + look.hair;
+function charCanvas(look = state.look, noHair = false) {
+  const key = look.skin + look.hair + noHair;
   if (lookCache[key]) return lookCache[key];
   const S0 = [247, 170, 108], H0 = [55, 28, 18], S1 = hex2rgb(look.skin), H1 = hex2rgb(look.hair);
   const dS = S1.map((v, i) => v - S0[i]), dH = H1.map((v, i) => v - H0[i]);
@@ -48,7 +48,7 @@ function charCanvas(look = state.look) {
     o[p] = b[p] + st * dS[0] + ht * dH[0];
     o[p + 1] = b[p + 1] + st * dS[1] + ht * dH[1];
     o[p + 2] = b[p + 2] + st * dS[2] + ht * dH[2];
-    o[p + 3] = b[p + 3];
+    o[p + 3] = noHair && m[p + 2] > 128 ? 0 : b[p + 3];
   }
   x.putImageData(out, 0, 0);
   lookCache[key] = { canvas: c, url: c.toDataURL("image/png") };
@@ -57,8 +57,9 @@ function charCanvas(look = state.look) {
 function charSVG(outfit = {}, opts = {}) {
   const vb = opts.viewBox || `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`;
   return `<svg class="char ${opts.cls || ""}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opts.label || "Your character")}">
-    <image href="${charCanvas().url}" x="0" y="0" width="1086" height="1448"/>${outfitSVG(outfit, { skin: state.look.skin })}</svg>`;
+    <image href="${charCanvas(state.look, coversHair(outfit)).url}" x="0" y="0" width="1086" height="1448"/>${facialSVG(state.look)}${outfitSVG(outfit, { skin: state.look.skin })}</svg>`;
 }
+const coversHair = o => !!(o && o.head && (WARDROBE.find(w => w.id === o.head) || {}).covers);
 const youHead = () => charSVG({}, { viewBox: "250 0 580 580", label: "You" });
 const speakerSVG = (who, expr) => who === "you" ? youHead() : face(who, expr);
 
@@ -114,7 +115,7 @@ function confetti(n = 90) {
 /* =====================================================================
    SCREENS
    ===================================================================== */
-const GOOD_OUTFIT = { top: "shirt", bottom: "chinos", feet: "sneakers", neck: "lanyard" };
+const GOOD_OUTFIT = { top: "shirt", bottom: "chinos", feet: "sneakers", badge: "lanyard", tie: "tie" };
 
 function titleScreen() {
   app.innerHTML = `<div class="title-wrap">
@@ -141,11 +142,14 @@ function creatorScreen() {
         <div class="swatches" id="skins">${SKINS.map(s => `<button class="sw" style="background:${s.hex}" aria-label="${s.name}" aria-pressed="${s.hex === state.look.skin}" data-v="${s.hex}"></button>`).join("")}</div>
         <h3 style="font-size:18px;margin-top:14px">Hair colour</h3>
         <div class="swatches" id="hairs">${HAIRS.map(s => `<button class="sw" style="background:${s.hex}" aria-label="${s.name}" aria-pressed="${s.hex === state.look.hair}" data-v="${s.hex}"></button>`).join("")}</div>
+        <h3 style="font-size:18px;margin-top:14px">Facial hair</h3>
+        <div class="row" id="facial">${FACIAL.map(f => `<button class="pill" aria-pressed="${(state.look.facial || "None") === f}" data-v="${f}">${f}</button>`).join("")}</div>
         <p class="muted" style="margin-top:16px">Yes, you're in your undies. Getting dressed is Stage 1.</p>
         <button class="btn big blue" id="done" style="margin-top:6px">Looking good →</button>
       </div></div>`;
     $$("#skins .sw").forEach(b => b.onclick = () => { state.look.skin = b.dataset.v; save(); draw(); });
     $$("#hairs .sw").forEach(b => b.onclick = () => { state.look.hair = b.dataset.v; save(); draw(); });
+    $$("#facial .pill").forEach(b => b.onclick = () => { state.look.facial = b.dataset.v; save(); draw(); });
     $("#done").onclick = () => { state.started = true; save(); mapScreen(); };
   };
   draw();
@@ -221,12 +225,13 @@ function choiceLevel(L) {
 /* ---- dress-up ------------------------------------------------- */
 function dressLevel(L) {
   const outfit = {};
-  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Hats and extras", ["head", "neck"]]];
+  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Hats and extras", ["head", "neck", "tie", "badge", "face"]], ["Religious and modest wear", "modest"]];
+  const inGroup = (w, slots) => slots === "modest" ? w.group === "modest" : !w.group && slots.includes(w.slot);
   const thumb = w => `<svg viewBox="${w.thumb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${w.svg({ skin: state.look.skin })}</svg>`;
   app.innerHTML = chrome(L) + `<p>${esc(L.prompt)}</p>
     <div class="dress">
       <div class="mirror" id="mirror"></div>
-      <div class="wardrobe">${groups.map(([label, slots]) => `<h4>${label}</h4><div class="items">${shuffle(WARDROBE.filter(w => slots.includes(w.slot))).map(w =>
+      <div class="wardrobe">${groups.map(([label, slots]) => `<h4>${label}</h4><div class="items">${shuffle(WARDROBE.filter(w => inGroup(w, slots))).map(w =>
         `<div class="item" tabindex="0" role="button" data-id="${w.id}" aria-label="${esc(w.name)}">${thumb(w)}${esc(w.name)}</div>`).join("")}</div>`).join("")}
         <div class="row" style="margin-top:18px">
           <button class="btn white small" id="clear">Undress</button>
@@ -260,7 +265,7 @@ function dressLevel(L) {
     if (!outfit.feet) lines.push("Barefoot? This is a school, not a yoga retreat. Closed-in shoes are a safety requirement.");
     const good = lines.length === 0;
     if (good) { state.outfit = { ...outfit }; save(); }
-    paint(good ? "cheer" : outfit.feet === "stilettos" ? "topple" : "wobble");
+    paint(good ? "cheer" : ["stilettos", "platforms"].includes(outfit.feet) ? "topple" : "wobble");
     $$(".item, #go, #clear").forEach(b => { b.style.pointerEvents = "none"; });
     setTimeout(() => feedback({
       good, who: "mentor", expr: good ? "happy" : bad.length > 1 || !outfit.top && !outfit.full ? "horrified" : "shocked",
@@ -434,9 +439,9 @@ async function drawCert(name, sid) {
     // character
     const cx = 1040, cy = 160, cw = 400, ch = cw * 1448 / 1086;
     x.fillStyle = "#EAF2FF"; x.beginPath(); x.arc(cx + cw / 2, cy + ch / 2, 262, 0, 7); x.fill();
-    x.drawImage(charCanvas().canvas, cx, cy, cw, ch);
-    if (withOutfit && state.outfit) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="1448" viewBox="0 0 1086 1448">${outfitSVG(state.outfit, { skin: state.look.skin })}</svg>`;
+    x.drawImage(charCanvas(state.look, coversHair(state.outfit)).canvas, cx, cy, cw, ch);
+    if (withOutfit) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="1448" viewBox="0 0 1086 1448">${facialSVG(state.look)}${outfitSVG(state.outfit || {}, { skin: state.look.skin })}</svg>`;
       const img = await loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
       x.drawImage(img, cx, cy, cw, ch);
     }
