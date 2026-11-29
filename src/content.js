@@ -33,6 +33,34 @@ const STAGES = [
     levels: [
       {
         type: "sort",
+        title: "Where Can My Prac Be?",
+        prompt: "Before placements are allocated, students make all sorts of requests. Which are reasonable, and which aren't happening?",
+        bins: [
+          { id: "yes", label: "Reasonable request" },
+          { id: "no",  label: "Not happening" }
+        ],
+        items: [
+          { text: "Going back to the same school and class for PE2 that you had for PE1", bin: "yes",
+            reaction: "That's the usual plan. You're even encouraged to visit and volunteer between the two." },
+          { text: "A school where a relative works, applied for through a special permission application", bin: "yes",
+            reaction: "Possible, but only with approval from the Professional Experience Team. Never just arrange it yourself." },
+          { text: "Part-time (at least 3 days a week) for exceptional circumstances, with supporting documents", bin: "yes",
+            reaction: "Considered case by case, with evidence. It's an exception, not a preference." },
+          { text: "Extra pre-visit days before your internship", bin: "yes",
+            reaction: "Two are compulsory, five are encouraged. Your mentor will love you for it." },
+          { text: "Only Tuesdays to Thursdays, because Fridays are for brunch", bin: "no",
+            reaction: "Placements are full-time blocks. Brunch is not an exceptional circumstance." },
+          { text: "Doing your placement in the school holidays when it's quieter", bin: "no",
+            reaction: "It's quieter because there are no students. That's a bit of a problem for teaching." },
+          { text: "Starting two weeks late because of a music festival", bin: "no",
+            reaction: "Placement dates come from the Professional Experience calendar. The festival will go on without you." },
+          { text: "Doing PE3 before PE2 so you finish sooner", bin: "no",
+            reaction: "The PE units must be done in order. Each one builds on the last." }
+        ],
+        why: "Placements run as full-time blocks on Curtin's placement calendar, in order. Part-time placements and schools where you have existing connections need approval first."
+      },
+      {
+        type: "sort",
         title: "The Pre-Prac Checklist",
         prompt: "Drag each card into the right pile. Some of these are essential. Some are a cry for help.",
         bins: [
