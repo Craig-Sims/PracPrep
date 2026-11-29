@@ -1,15 +1,15 @@
 /* =====================================================================
    PRAC READY: GAME CONTENT
    Edit the text in this block to change the game. No other code needs
-   to change. Items marked draft: true show a small "check handbook"
-   tag while CONFIG.showDraftTags is true.
+   to change. Procedures follow the Curtin Professional Experience
+   Handbook, BEd Primary, 2026 (v4).
    ===================================================================== */
 
 const CONFIG = {
   title: "Prac Ready!",
   tagline: "A completely serious guide to not embarrassing yourself on placement.",
   university: "Curtin",
-  showDraftTags: true,          // set to false once handbook content is confirmed
+  showDraftTags: false,         // set to true to flag any item marked draft: true
   // Shared with checker.html. Change both together if you change it.
   verifySecret: "prac-ready-2026-sims"
 };
@@ -17,7 +17,8 @@ const CONFIG = {
 const PEOPLE = {
   mentor:     { name: "Jordan",     role: "your mentor teacher" },
   supervisor: { name: "Dr Alex",    role: "your university supervisor" },
-  student:    { name: "Tayla",      role: "a Year 8 student" },
+  student:    { name: "Tayla",      role: "a Year 4 student" },
+  principal:  { name: "Ms Okafor",  role: "the principal" },
   you:        { name: "You",        role: "pre-service teacher" },
   phone:      { name: "Your phone", role: "" }
 };
@@ -39,22 +40,24 @@ const STAGES = [
           { id: "no",  label: "Absolutely not" }
         ],
         items: [
-          { text: "Working with Children Check is current", bin: "yes", draft: true,
-            reaction: "No valid WWCC means no prac. It would be the shortest placement in history. About four minutes." },
-          { text: "Read the prac handbook (yes, all of it)", bin: "yes",
+          { text: "Clearances (like your Working with Children Check) current and in your teaching file", bin: "yes",
+            reaction: "No valid clearance means no prac. It would be the shortest placement in history. About four minutes." },
+          { text: "Read the Professional Experience Handbook, including how you're assessed", bin: "yes",
             reaction: "The handbook answers 90% of the questions you're about to email your mentor at midnight." },
-          { text: "Emailed your mentor teacher to introduce yourself", bin: "yes",
+          { text: "Contacted the school before your placement starts", bin: "yes",
             reaction: "Your mentor would like to know you exist before you appear in their classroom." },
-          { text: "Worked out how you're getting there and where to park", bin: "yes",
-            reaction: "Day 1 is not the day to discover the bus doesn't go there." },
-          { text: "Followed your future students on TikTok, for research", bin: "no",
-            reaction: "That's not research. That's a meeting with the principal." },
+          { text: "Set up your teaching file and resource file", bin: "yes",
+            reaction: "Your mentor and supervisor will ask to see them. \"It's on my other laptop\" is not a file." },
+          { text: "Quietly arranged your placement at your aunt's school", bin: "no",
+            reaction: "Placements where you have family, have worked or have existing relationships need special approval from the Professional Experience Team." },
+          { text: "Picked up paid relief shifts at your placement school", bin: "no",
+            reaction: "You can't do casual or relief work at your school during placement unless Curtin agrees. Duty of care stays with your mentor." },
           { text: "Booked a long weekend in Bali for Week 2", bin: "no",
-            reaction: "Your tan will be magnificent. Your attendance record will not." },
-          { text: "Planned your first lesson as a 45 minute stand-up set", bin: "no",
-            reaction: "Tough crowd. Year 9 doesn't laugh. Year 9 has never laughed." }
+            reaction: "You have to attend every placement day. Your tan will be magnificent. Your attendance record will not." },
+          { text: "Followed your future students on TikTok, for research", bin: "no",
+            reaction: "That's not research. That's a meeting with the principal." }
         ],
-        why: "Prac starts before you arrive: valid clearances, the handbook, a professional introduction and a plan for getting there."
+        why: "Prac starts before you arrive: current clearances, the handbook, contacting the school and a teaching file that's ready to show."
       },
       {
         type: "choice",
@@ -65,36 +68,65 @@ const STAGES = [
           { text: "\"hey legend!! cant wait to smash this prac 🤘🤘 lmk the deets\"",
             correct: false, face: "shocked",
             reaction: "Your mentor has forwarded this to the deputy principal with the subject line \"Is this a joke?\"" },
-          { text: "\"Dear Jordan, I'm a pre-service teacher from Curtin placed in your class from 3 March. Is there anything I can read or prepare before I start?\"",
+          { text: "Sent at 4:30pm on a weekday: \"Dear Jordan, I'm a Curtin pre-service teacher placed in your class from 3 March. Is there anything I can read or prepare before I start?\"",
             correct: true, face: "happy",
-            reaction: "Professional, clear, and you used their actual name. Your mentor is already warming to you." },
-          { text: "Sent at 2:47am: \"hi who is my mentor? where is the school? what is a lesson plan?\"",
+            reaction: "Professional, clear, sent at a civilised hour, and you used their actual name. Your mentor is already warming to you." },
+          { text: "Sent at 2:47am on Sunday: \"hi who is my mentor? where is the school? what is a lesson plan?\"",
             correct: false, face: "horrified",
-            reaction: "Bold to email at 2:47am. Bolder to ask what a lesson plan is." }
+            reaction: "Bold to email at 2:47am on a Sunday. Bolder to ask what a lesson plan is." }
         ],
-        why: "Your first email sets your reputation before you walk in: a proper greeting, their name, who you are, your dates, and an offer to prepare. Proofread it."
+        why: "Your first email sets your reputation before you walk in. Use their name, say who you are and when you start, offer to prepare, and email before 6pm on weekdays."
+      },
+      {
+        type: "sort",
+        title: "Getting Ready",
+        prompt: "It's 6:30am on Day 1. Sort your morning routine.",
+        bins: [
+          { id: "yes", label: "Do it" },
+          { id: "no",  label: "Please don't" }
+        ],
+        items: [
+          { text: "Shower", bin: "yes",
+            reaction: "You'll be leaning over desks all day. Twenty-six noses are counting on you." },
+          { text: "Deodorant", bin: "yes",
+            reaction: "Classrooms get hot. Deodorant is a kindness to everyone in a two-metre radius." },
+          { text: "Brush your teeth", bin: "yes",
+            reaction: "You'll be talking to small humans up close. They will tell you if your breath is bad. Loudly." },
+          { text: "Clean clothes", bin: "yes",
+            reaction: "Clean, ironed-ish and not slept in. Your mentor notices. So do eight-year-olds." },
+          { text: "Hair neat and nails clean", bin: "yes",
+            reaction: "You're handing out worksheets and pointing at books all day. Hands get looked at." },
+          { text: "The sniff test on yesterday's shirt: \"It's fine\"", bin: "no",
+            reaction: "It is not fine. By recess, a Year 3 had asked what that smell was." },
+          { text: "Half a can of body spray instead of a shower", bin: "no",
+            reaction: "The whole corridor now smells like a nightclub bathroom. Two students have asthma." },
+          { text: "Straight from the gym to school, no shower", bin: "no",
+            reaction: "Your leg day was a success. Your first impression was not." },
+          { text: "Garlic prawns and a cigarette for breakfast", bin: "no",
+            reaction: "Your mentor took one step back. Then another. Smoking is banned on school grounds anyway." }
+        ],
+        why: "Personal presentation is assessed on every placement. You're working up close with students and staff all day, so wash, wear clean clothes and go easy on strong scents."
       },
       {
         type: "dressup",
         title: "Dress for Success (Not the Beach)",
-        prompt: "It's Day 1. Drag clothes onto yourself, or tap them. More than one outfit works. Some very much don't.",
-        why: "Schools expect neat, professional clothes and closed-in shoes for safety. Check your school's dress code too, because some are stricter than others."
+        prompt: "Drag clothes onto yourself, or tap them. More than one outfit works. Some very much don't.",
+        why: "Curtin's dress code is professional: conservative, respectful and in line with your school's own guidelines. Closed-in shoes keep you safe. Hats are for outside, not class."
       },
       {
         type: "choice",
         speaker: "mentor",
         title: "Day 1 Arrival",
         prompt: "\"School starts at 8:45. See you tomorrow!\" When do you rock up?",
-        draft: true,
         options: [
           { text: "8:44, sprinting, eating toast", correct: false, face: "unimpressed",
             reaction: "You arrive in a cloud of crumbs as the bell rings. Your mentor has already started the lesson. Without you." },
-          { text: "Well before the bell (or whenever your mentor asked), with time to sign in and set up", correct: true, face: "happy",
+          { text: "By 8:15 at the latest: at least 30 minutes before school starts, unless your mentor sets another time", correct: true, face: "happy",
             reaction: "Early, calm, organised. Your mentor briefly wonders if you're a real teacher." },
           { text: "10:30. You're not really a morning person.", correct: false, face: "horrified",
             reaction: "The office has rung your university. Twice." }
         ],
-        why: "Arrive early enough to sign in, find your room and settle before students arrive. Your mentor and school set the time, so follow it."
+        why: "The handbook says arrive at least 30 minutes before school starts (or at a time your mentor sets) and stay for the full school day, including staff meetings."
       }
     ]
   },
@@ -113,13 +145,13 @@ const STAGES = [
         prompt: "You've arrived at school. Where do you go first?",
         options: [
           { text: "Straight to the classroom. You'll find it eventually.", correct: false, face: "shocked",
-            reaction: "Forty minutes later you've found the cleaner's cupboard and a very confused Year 12." },
+            reaction: "Forty minutes later you've found the cleaner's cupboard and a very confused Year 6." },
           { text: "The front office, to sign in and get your visitor lanyard", correct: true, face: "happy",
             reaction: "Signed in, lanyard on, accounted for. If there's a fire drill, they know you exist." },
           { text: "The staffroom couch. Grab a coffee, feel the vibe.", correct: false, face: "unimpressed",
             reaction: "You're in Deb's chair. Nobody sits in Deb's chair." }
         ],
-        why: "Schools must know who is on site at all times for child safety and emergencies. Sign in and out at the front office every day and wear your ID."
+        why: "Schools must know who's on site for child safety and emergencies. Sign in every day, do the site induction and learn the school's health and safety policies."
       },
       {
         type: "choice",
@@ -137,6 +169,21 @@ const STAGES = [
         why: "Staffrooms run on unwritten rules. Watch, ask, clean up after yourself, and be friendly to everyone, including office and support staff."
       },
       {
+        type: "choice",
+        speaker: "mentor",
+        title: "Lesson Plan Deadline",
+        prompt: "\"You're teaching maths at 9am on Monday. When will I see the plan?\"",
+        options: [
+          { text: "\"By 9am Friday.\"", correct: true, face: "happy",
+            reaction: "At least 24 hours ahead, and not on the weekend. Your mentor actually has time to give you feedback." },
+          { text: "\"Sunday, 11pm. That's still before Monday!\"", correct: false, face: "unimpressed",
+            reaction: "That's 10 hours' notice, on a weekend, at night. Your mentor can stop you teaching a lesson they haven't seen in time." },
+          { text: "\"I'll hand it to you at 8:55. It'll still be warm from the printer.\"", correct: false, face: "horrified",
+            reaction: "Your mentor has decided they'll be teaching maths on Monday. You'll be watching." }
+        ],
+        why: "Plans go to your mentor at least 24 hours before you teach, so a Monday 9am lesson is due by 9am Friday. Email before 6pm and avoid weekends."
+      },
+      {
         type: "sort",
         title: "Allowed on Prac?",
         prompt: "Sort these into the right pile.",
@@ -147,20 +194,22 @@ const STAGES = [
         items: [
           { text: "Asking your mentor questions. Lots of them.", bin: "yes",
             reaction: "Questions show you're thinking. Mentors worry more about students who never ask." },
+          { text: "Learning and using students' names", bin: "yes",
+            reaction: "It's literally on your assessment rubric. Also, \"Hey, you in the blue\" doesn't build relationships." },
+          { text: "Going to the after-school staff meeting", bin: "yes",
+            reaction: "A full school day includes staff meetings and professional learning. Bonus: biscuits." },
           { text: "Phone away during class", bin: "yes",
             reaction: "Students notice when you're on your phone. So does your mentor. So does your report." },
-          { text: "Getting lesson plans to your mentor ahead of time", bin: "yes", draft: true,
-            reaction: "Your mentor needs time to check plans before you teach. \"I'll wing it\" is not a plan." },
           { text: "Posting a class photo captioned \"my little angels 😇\"", bin: "no",
             reaction: "Photos of students online can breach privacy and consent rules. Those angels have parents." },
           { text: "Earbuds in on yard duty", bin: "no",
             reaction: "Yard duty means watching and listening. A fight broke out during your podcast." },
           { text: "Giving students your personal mobile number", bin: "no",
             reaction: "Professional boundaries matter. All contact goes through school channels." },
-          { text: "Telling the class your mentor's lesson was \"a bit mid\"", bin: "no",
-            reaction: "Word travels fast in a school. Your mentor heard by recess." }
+          { text: "Leaving at 2:30 on Friday because you've \"done your lessons\"", bin: "no",
+            reaction: "You're there for the full school day, every day. Your mentor noticed. So did the principal, from the car park." }
         ],
-        why: "Professional conduct on prac is about boundaries, safety and respect: for students, for your mentor and for the school."
+        why: "Your assessment covers punctuality, presentation, initiative, respect for the school and joining in with duties beyond teaching."
       },
       {
         type: "choice",
@@ -169,7 +218,7 @@ const STAGES = [
         prompt: "\"What's your Insta? Can I follow you?\"",
         options: [
           { text: "\"Sure! It's @partyanimal_2003\"", correct: false, face: "shocked",
-            reaction: "By lunchtime, Year 8 has seen your schoolies photos. All of them." },
+            reaction: "By lunchtime, Year 4 has seen your schoolies photos. All of them." },
           { text: "\"I keep my socials private, but you can ask me anything about the lesson.\" Then check your accounts really are private.", correct: true, face: "happy",
             reaction: "Friendly, firm, done. And your accounts are now locked down." },
           { text: "Follow them back. It builds rapport!", correct: false, face: "horrified",
@@ -182,36 +231,48 @@ const STAGES = [
         speaker: "mentor",
         title: "Left in Charge",
         prompt: "\"I just need to pop out for twenty minutes. You're right to watch them on your own, yeah?\"",
-        draft: true,
         options: [
           { text: "\"Sure!\" and run the class completely solo", correct: false, face: "unimpressed",
-            reaction: "Pre-service teachers generally can't be left in sole charge of a class. If something goes wrong, guess who's explaining it." },
-          { text: "Politely explain you're not able to be left alone with the class, and ask if another teacher can be there", correct: true, face: "happy",
+            reaction: "Pre-service teachers can't be left alone with students. If something goes wrong, guess who's explaining it." },
+          { text: "Politely explain you're not allowed to be left alone with students, and ask if another teacher can stay", correct: true, face: "happy",
             reaction: "Polite, clear, and covered. Your mentor sorts it out in under a minute." },
           { text: "Lock the door and put on a movie", correct: false, face: "horrified",
             reaction: "Twenty-five Year 5s have strong opinions about which movie. A riot has begun." }
         ],
-        why: "Your mentor stays responsible for the class. Know your university's rules on supervision and say so politely if you're asked to go beyond them."
+        why: "Your mentor keeps duty of care at all times and must be with you whenever students are present. You can't take that on, even for twenty minutes."
+      },
+      {
+        type: "choice",
+        speaker: "mentor",
+        title: "Ouch",
+        prompt: "You trip over a schoolbag and twist your ankle in class. It's swelling.",
+        options: [
+          { text: "Walk it off and tell no one", correct: false, face: "unimpressed",
+            reaction: "It's twice the size by lunch, and there's no record it happened at school." },
+          { text: "Tell the school and Curtin as soon as possible, and log it in RISE", correct: true, face: "happy",
+            reaction: "Reported, recorded, sorted. Also, ice." },
+          { text: "Film the swelling for TikTok first", correct: false, face: "horrified",
+            reaction: "Four Year 4s are in the background. The privacy officer would like a word." }
+        ],
+        why: "Any accident on placement is reported to the school and the Professional Experience Team as soon as possible, and logged in Curtin's RISE system."
       },
       {
         type: "sequence",
         title: "Sick Day Protocol",
         prompt: "You wake up feeling terrible. Drag the steps into the right order (or use the arrows).",
-        draft: true,
         steps: [
-          "Call your mentor teacher or the school before the school day starts",
-          "Let your university placement team know you're absent",
-          "Send your lesson plans and resources so the class can still go ahead",
-          "Get a medical certificate if you need one",
-          "Arrange with your mentor and university to make up the missed day"
+          "Before 8:00am, tell your mentor, the Principal or Placement Coordinator, and the Curtin Professional Experience Team",
+          "Arrange your make-up days with your mentor (straight after the placement ends)",
+          "Complete the Pre-Service Teacher Absentee Form in Sonia",
+          "Upload a medical certificate (needed if you're away more than 2 days)"
         ],
         failReactions: [
-          "Your mentor found out you were sick from a Year 9 student who saw your Instagram story.",
-          "Your class sat in silence for an hour waiting for a lesson that was on your laptop. At home. With you.",
-          "The university thinks you've vanished. A search party is being organised. It's mostly paperwork."
+          "Your mentor found out you were sick from a Year 6 student who saw your Instagram story.",
+          "You texted at 9:15. Twenty-six Year 4s watched the door for 45 minutes.",
+          "Curtin thinks you've vanished. A search party is being organised. It's mostly paperwork."
         ],
-        successReaction: "Textbook. The school knew, the uni knew, the class went ahead and the day's rescheduled. Now go back to bed.",
-        why: "Being sick happens. Not telling the right people, in the right order, is what causes problems."
+        successReaction: "Textbook. The school knew, Curtin knew, the day's being made up and Sonia is happy. Now go back to bed.",
+        why: "Every missed day is made up straight after the placement (public holidays and school PD days don't count). The 8am deadline applies to the school and Curtin: Professional.Experience@curtin.edu.au."
       },
       {
         type: "choice",
@@ -226,7 +287,7 @@ const STAGES = [
           { text: "Nod, say nothing, then avoid your mentor for the rest of the week", correct: false, face: "shocked",
             reaction: "Feedback stings, and that's normal. But it only helps if you engage with it. Ask, plan, try again." }
         ],
-        why: "Honest feedback is part of the deal. Taking it well, asking for specifics and acting on it is a big part of what you're assessed on."
+        why: "Taking feedback positively and acting on it is assessed directly (Standards 6.3 and 7.1)."
       }
     ]
   },
@@ -240,19 +301,38 @@ const STAGES = [
     levels: [
       {
         type: "choice",
-        speaker: "supervisor",
-        title: "They're Here",
-        prompt: "\"Morning! Can I see your planning before the lesson?\"",
-        draft: true,
+        speaker: "you",
+        title: "Who Books the Visit?",
+        prompt: "You've been given a university supervisor. Who organises when they come to watch you teach?",
         options: [
-          { text: "Hand over your prac folder: lesson plans, observations and reflections, all up to date", correct: true, face: "happy",
-            reaction: "Organised and current. Your supervisor visibly relaxes." },
-          { text: "\"Folder? I keep it all up here.\" (taps head)", correct: false, face: "unimpressed",
-            reaction: "Your supervisor taps their clipboard. The clipboard is not impressed." },
-          { text: "Hide in the storeroom until they leave", correct: false, face: "shocked",
-            reaction: "They found you. Behind the laminator. It's going in the report." }
+          { text: "Nobody. They'll just turn up.", correct: false, face: "shocked",
+            reaction: "They're waiting for your email. You're waiting for their visit. It's now Week 3." },
+          { text: "You do: contact them early, send your teaching timetable and the lessons you'd like observed, and keep in touch", correct: true, face: "happy",
+            reaction: "Organised and proactive. Your supervisor has already decided they like you." },
+          { text: "Your mentor will sort it out", correct: false, face: "unimpressed",
+            reaction: "Your mentor is teaching 26 kids. It's your job." }
         ],
-        why: "Supervisors check your documentation as well as your teaching. Keep your folder complete and up to date every day, not the night before."
+        why: "Organising supervision visits is your responsibility. Get in touch as soon as you can and stay in contact for the whole placement."
+      },
+      {
+        type: "sort",
+        title: "Pack Your Teaching File",
+        prompt: "Your supervisor wants to see your teaching file. What belongs in it?",
+        bins: [
+          { id: "yes", label: "In the file" },
+          { id: "no",  label: "Definitely not" }
+        ],
+        items: [
+          { text: "Your clearances", bin: "yes", reaction: "Clearances live in your teaching file." },
+          { text: "Curtin Code of Conduct and insurance forms", bin: "yes", reaction: "Required in every teaching file." },
+          { text: "Lesson plans in date order, with learning area, group and date", bin: "yes", reaction: "Indexed, in order, prepared two or three days ahead." },
+          { text: "Assessment records", bin: "yes", reaction: "Evidence of what students learned, not just what you taught." },
+          { text: "Your reflections plus mentor and supervisor feedback", bin: "yes", reaction: "This is where your growth shows." },
+          { text: "Photos of students from your personal phone", bin: "no", reaction: "Student images don't belong on your phone, let alone in a file." },
+          { text: "Your half-finished uni assignment", bin: "no", reaction: "Your supervisor wanted lesson plans, not your essay on Vygotsky." },
+          { text: "A list of which kids are \"annoying\"", bin: "no", reaction: "That's not an assessment record. That's a complaint waiting to happen." }
+        ],
+        why: "Your teaching file must always be up to date and ready for your mentor, the principal or your supervisor to look at."
       },
       {
         type: "choice",
@@ -272,7 +352,7 @@ const STAGES = [
       {
         type: "choice",
         speaker: "supervisor",
-        title: "The Three-Way Debrief",
+        title: "The Debrief",
         prompt: "\"I noticed students were off-task during the group work.\"",
         options: [
           { text: "\"Well, my mentor said it was fine...\"", correct: false, face: "shocked",
@@ -288,17 +368,31 @@ const STAGES = [
         type: "choice",
         speaker: "you",
         title: "When It's Going Wrong",
-        prompt: "It's Week 2. Things aren't great with your mentor and you're worried you might fail. What do you do?",
-        draft: true,
+        prompt: "It's Week 2. Things aren't great with your mentor and you're worried. What do you do?",
         options: [
           { text: "Say nothing and hope it sorts itself out", correct: false, face: "unimpressed",
-            reaction: "Hope is not a strategy. By Week 5 it's much harder to fix." },
-          { text: "Contact your university supervisor or placement team early to talk it through", correct: true, face: "happy",
+            reaction: "Hope is not a strategy. By Week 4 it's much harder to fix." },
+          { text: "Talk to your university supervisor early. If it can't be sorted, it goes to your Unit Coordinator.", correct: true, face: "happy",
             reaction: "Early, professional, through the right channel. Now there's time to fix it." },
           { text: "Post a vague, dramatic TikTok about \"toxic workplaces\"", correct: false, face: "horrified",
             reaction: "Your mentor's niece follows you. Of course she does." }
         ],
-        why: "Your university can only help if they know. Raise concerns early, professionally and through the right people."
+        why: "Raise concerns with your supervisor first. The school leadership team and your Unit Coordinator can help too, and Curtin's RISE system takes formal reports."
+      },
+      {
+        type: "choice",
+        speaker: "supervisor",
+        title: "\"At Risk\"",
+        prompt: "\"We're going to put you on an At Risk plan.\"",
+        options: [
+          { text: "Panic. That means you've failed.", correct: false, face: "shocked",
+            reaction: "It doesn't. At Risk is a support process, not a fail. Breathe." },
+          { text: "Withdraw from the placement before they can fail you", correct: false, face: "horrified",
+            reaction: "Withdrawing counts as self-termination: an automatic fail, and you re-enrol later." },
+          { text: "Agree the specific things to improve, sign the At Risk form and work on them over the next 5 days", correct: true, face: "happy",
+            reaction: "That's the whole point of the process. Plenty of people pass after an At Risk." }
+        ],
+        why: "At Risk gives you a written plan and usually 5 days to show improvement. Afterwards you meet again: you continue, the period is extended, or it's a fail."
       }
     ]
   },
@@ -319,13 +413,15 @@ const STAGES = [
           { id: "no",  label: "Don't you dare" }
         ],
         items: [
+          { text: "Talk through your final assessment with your mentor and write your self-reflection in Sonia", bin: "yes",
+            reaction: "The self-reflection is part of the mentor's assessment form. No reflection, no finished report." },
+          { text: "Acknowledge your mentor and supervisor reports in Sonia", bin: "yes",
+            reaction: "Clicking \"read\" takes four seconds. Chasing it in the holidays takes four weeks." },
           { text: "Return your lanyard, keys and anything you borrowed", bin: "yes",
             reaction: "The office has been looking for that key since Week 1." },
-          { text: "Check your final report is completed and signed", bin: "yes", draft: true,
-            reaction: "No report, no pass. Chasing a signature in the holidays is miserable." },
           { text: "Thank your mentor and the office staff", bin: "yes",
             reaction: "The office staff ran the school while you were there. Say thanks." },
-          { text: "Make sure no student information is stored on your personal devices", bin: "yes",
+          { text: "Make sure no student information is on your personal devices", bin: "yes",
             reaction: "Student information belongs to the school, not your camera roll." },
           { text: "Take the class laminator as a souvenir", bin: "no",
             reaction: "Laminators are sacred. You will be hunted." },
@@ -334,7 +430,22 @@ const STAGES = [
           { text: "Leave without saying goodbye", bin: "no",
             reaction: "Teaching is a small world. That school might be hiring next year." }
         ],
-        why: "How you finish is what people remember. Tie up loose ends, protect student privacy and leave on good terms."
+        why: "How you finish is what people remember. Close the loop in Sonia, protect student privacy and leave on good terms."
+      },
+      {
+        type: "choice",
+        speaker: "mentor",
+        title: "So, What Did I Get?",
+        prompt: "It's your internship. You'd really like to know your mark out of 10.",
+        options: [
+          { text: "Ask your mentor straight out what mark they gave you", correct: false, face: "unimpressed",
+            reaction: "Mentors are asked not to share individual marks. The final grade is confirmed by a Board of Examiners." },
+          { text: "Offer your mentor a Tim Tam for each extra mark", correct: false, face: "shocked",
+            reaction: "Generous, but it's bribery. Delicious bribery, but bribery." },
+          { text: "Ask what you did well and what to work on next", correct: true, face: "happy",
+            reaction: "That's the feedback that actually helps you get a job." }
+        ],
+        why: "Your mentor and supervisor marks are averaged and confirmed by Curtin. Focus the conversation on your strengths and next steps."
       },
       {
         type: "choice",
@@ -359,12 +470,12 @@ const STAGES = [
         options: [
           { text: "Delete everything. Never think about prac again.", correct: false, face: "shocked",
             reaction: "Future you, writing a job application, is screaming." },
-          { text: "Gather your evidence and reflect against the Australian Professional Standards for Teachers", correct: true, face: "happy",
+          { text: "Keep your teaching and resource files, and reflect against the Graduate Teacher Standards", correct: true, face: "happy",
             reaction: "Future you, writing a job application, says thank you." },
           { text: "Copy a mate's reflection and change the names", correct: false, face: "horrified",
             reaction: "Academic integrity has entered the chat." }
         ],
-        why: "Prac evidence feeds straight into your portfolio and job applications. Reflect while it's fresh."
+        why: "Every placement builds evidence against the Australian Professional Standards for Teachers. Reflect while it's fresh."
       }
     ]
   }
@@ -372,9 +483,10 @@ const STAGES = [
 
 /* Certificate: what students confirm they know. */
 const CERT_POINTS = [
-  "Neat clothes and closed-in shoes. Always. (No stilettos.)",
-  "Sign in at the front office, every single day.",
-  "Personal socials stay private. Never connect with students.",
-  "Sick? Tell the school and the uni, in the right order.",
-  "Feedback is a gift, even the awkward kind."
+  "Showered, neat and conservative, closed-in shoes. (No stilettos.)",
+  "Arrive at least 30 minutes before school starts.",
+  "Lesson plans to my mentor at least 24 hours ahead.",
+  "Sick? Tell the school and Curtin before 8am.",
+  "Never alone with students. My mentor keeps duty of care.",
+  "Personal socials stay private. Always."
 ];

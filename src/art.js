@@ -310,7 +310,14 @@ const WARDROBE = [
     svg: (c) => `${torsoSkin(c.skin)}${thighSkin(c.skin, 790)}
       <path d="M492 456 L536 892 M592 456 L548 892" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
       <path d="M492 456 L536 892 M592 456 L548 892" stroke="#F5B800" stroke-width="9" stroke-linecap="round"/>
-      <path d="M520 850 L564 850 L552 904 L532 904 Z" fill="#F5B800" ${STROKE}/>` }
+      <path d="M520 850 L564 850 L552 904 L532 904 Z" fill="#F5B800" ${STROKE}/>` },
+  { id: "beershirt", slot: "top", name: "Smart shirt, dodgy slogan", ok: false, thumb: [300, 430, 480, 450],
+    reaction: "Great fit, right length, nice collar. Pity it says BEER O'CLOCK. Year 3 keep asking what time that is.",
+    svg: () => `<path d="${smooth(TEE_SHORT)}" fill="#F2EEE6" ${STROKE}/>
+      <path d="M500 452 L470 500 L520 512 L542 478 L564 512 L614 500 L584 452" fill="#fff" ${STROKE}/>
+      <path d="M542 500 L542 560" fill="none" ${STROKE}/>
+      <text x="542" y="796" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#E8761C" stroke="${INK}" stroke-width="4" paint-order="stroke">BEER O'CLOCK</text>
+      <text x="542" y="720" text-anchor="middle" font-size="84">🍺</text>` }
 ];
 const SLOT_ORDER = ["bottom", "top", "full", "undies", "tie", "badge", "neck", "feet", "face", "eyes", "head"];
 const SLOT_LABELS = { top: "Tops", bottom: "Bottoms", full: "Tops", feet: "Shoes", head: "Hats and extras", neck: "Hats and extras" };
