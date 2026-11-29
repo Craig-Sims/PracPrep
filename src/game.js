@@ -225,9 +225,9 @@ function choiceLevel(L) {
 /* ---- dress-up ------------------------------------------------- */
 function dressLevel(L) {
   const outfit = {};
-  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Hats and extras", ["head", "neck", "tie", "badge", "face", "eyes", "undies"]], ["Religious and modest wear", "modest"]];
-  const inGroup = (w, slots) => slots === "modest" ? w.group === "modest" : !w.group && slots.includes(w.slot);
-  const thumb = w => `<svg viewBox="${w.thumb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${w.svg({ skin: state.look.skin })}</svg>`;
+  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Headwear and extras", ["head", "neck", "tie", "badge", "face", "eyes", "undies"]]];
+  const inGroup = (w, slots) => slots.includes(w.slot);
+  const thumb = w => `<svg viewBox="${w.thumb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${w.thumbSvg || w.svg({ skin: state.look.skin })}</svg>`;
   app.innerHTML = chrome(L) + `<p>${esc(L.prompt)}</p>
     <div class="dress">
       <div class="mirror" id="mirror"></div>
@@ -262,7 +262,7 @@ function dressLevel(L) {
     const lines = bad.map(w => `${w.name}: ${w.reaction}`);
     if (!(outfit.top || outfit.full) || !(outfit.bottom || outfit.full))
       lines.unshift("You've turned up in your underwear. The front office has called security, your university and possibly your mum.");
-    if (!outfit.feet) lines.push("Barefoot? This is a school, not a yoga retreat. Closed-in shoes are a safety requirement.");
+    if (!outfit.feet) lines.push("No shoes? Closed-in shoes are a safety requirement. There are drawing pins everywhere.");
     const good = lines.length === 0;
     if (good) { state.outfit = { ...outfit }; save(); }
     paint(good ? "cheer" : ["stilettos", "platforms"].includes(outfit.feet) ? "topple" : "wobble");

@@ -317,7 +317,14 @@ const WARDROBE = [
       <path d="M500 452 L470 500 L520 512 L542 478 L564 512 L614 500 L584 452" fill="#fff" ${STROKE}/>
       <path d="M542 500 L542 560" fill="none" ${STROKE}/>
       <text x="542" y="796" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#E8761C" stroke="${INK}" stroke-width="4" paint-order="stroke">BEER O'CLOCK</text>
-      <text x="542" y="720" text-anchor="middle" font-size="84">🍺</text>` }
+      <text x="542" y="720" text-anchor="middle" font-size="84">🍺</text>` },
+  { id: "shirtless", slot: "top", name: "No shirt", ok: false, thumb: [380, 430, 330, 420],
+    reaction: "It's hot, sure. But the only person allowed shirtless at school is nobody. The front office has a spare polo. It says LOST PROPERTY.",
+    svg: (c) => `${torsoSkin(c.skin)}<path d="M534 742 q8 10 0 18" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` },
+  { id: "barefoot", slot: "feet", name: "Bare feet", ok: false, thumb: [0, 0, 100, 100],
+    thumbSvg: `<g fill="#F7AA6C" stroke="${INK}" stroke-width="3"><ellipse cx="34" cy="62" rx="13" ry="22"/><ellipse cx="66" cy="44" rx="13" ry="22"/>${[[26,34],[33,31],[40,33],[46,37],[58,16],[65,13],[72,15],[78,19]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>`,
+    reaction: "This is a school, not a yoga retreat. A Year 1 has already stood on your toe, and there are drawing pins everywhere.",
+    svg: () => "" }
 ];
 const SLOT_ORDER = ["bottom", "top", "full", "undies", "tie", "badge", "neck", "feet", "face", "eyes", "head"];
 const SLOT_LABELS = { top: "Tops", bottom: "Bottoms", full: "Tops", feet: "Shoes", head: "Hats and extras", neck: "Hats and extras" };

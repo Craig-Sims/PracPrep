@@ -1056,7 +1056,14 @@ const WARDROBE = [
       <path d="M500 452 L470 500 L520 512 L542 478 L564 512 L614 500 L584 452" fill="#fff" ${STROKE}/>
       <path d="M542 500 L542 560" fill="none" ${STROKE}/>
       <text x="542" y="796" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#E8761C" stroke="${INK}" stroke-width="4" paint-order="stroke">BEER O'CLOCK</text>
-      <text x="542" y="720" text-anchor="middle" font-size="84">🍺</text>` }
+      <text x="542" y="720" text-anchor="middle" font-size="84">🍺</text>` },
+  { id: "shirtless", slot: "top", name: "No shirt", ok: false, thumb: [380, 430, 330, 420],
+    reaction: "It's hot, sure. But the only person allowed shirtless at school is nobody. The front office has a spare polo. It says LOST PROPERTY.",
+    svg: (c) => `${torsoSkin(c.skin)}<path d="M534 742 q8 10 0 18" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` },
+  { id: "barefoot", slot: "feet", name: "Bare feet", ok: false, thumb: [0, 0, 100, 100],
+    thumbSvg: `<g fill="#F7AA6C" stroke="${INK}" stroke-width="3"><ellipse cx="34" cy="62" rx="13" ry="22"/><ellipse cx="66" cy="44" rx="13" ry="22"/>${[[26,34],[33,31],[40,33],[46,37],[58,16],[65,13],[72,15],[78,19]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>`,
+    reaction: "This is a school, not a yoga retreat. A Year 1 has already stood on your toe, and there are drawing pins everywhere.",
+    svg: () => "" }
 ];
 const SLOT_ORDER = ["bottom", "top", "full", "undies", "tie", "badge", "neck", "feet", "face", "eyes", "head"];
 const SLOT_LABELS = { top: "Tops", bottom: "Bottoms", full: "Tops", feet: "Shoes", head: "Hats and extras", neck: "Hats and extras" };
@@ -1372,9 +1379,9 @@ function choiceLevel(L) {
 /* ---- dress-up ------------------------------------------------- */
 function dressLevel(L) {
   const outfit = {};
-  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Hats and extras", ["head", "neck", "tie", "badge", "face", "eyes", "undies"]], ["Religious and modest wear", "modest"]];
-  const inGroup = (w, slots) => slots === "modest" ? w.group === "modest" : !w.group && slots.includes(w.slot);
-  const thumb = w => `<svg viewBox="${w.thumb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${w.svg({ skin: state.look.skin })}</svg>`;
+  const groups = [["Tops", ["top", "full"]], ["Bottoms", ["bottom"]], ["Shoes", ["feet"]], ["Headwear and extras", ["head", "neck", "tie", "badge", "face", "eyes", "undies"]]];
+  const inGroup = (w, slots) => slots.includes(w.slot);
+  const thumb = w => `<svg viewBox="${w.thumb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${w.thumbSvg || w.svg({ skin: state.look.skin })}</svg>`;
   app.innerHTML = chrome(L) + `<p>${esc(L.prompt)}</p>
     <div class="dress">
       <div class="mirror" id="mirror"></div>
@@ -1409,7 +1416,7 @@ function dressLevel(L) {
     const lines = bad.map(w => `${w.name}: ${w.reaction}`);
     if (!(outfit.top || outfit.full) || !(outfit.bottom || outfit.full))
       lines.unshift("You've turned up in your underwear. The front office has called security, your university and possibly your mum.");
-    if (!outfit.feet) lines.push("Barefoot? This is a school, not a yoga retreat. Closed-in shoes are a safety requirement.");
+    if (!outfit.feet) lines.push("No shoes? Closed-in shoes are a safety requirement. There are drawing pins everywhere.");
     const good = lines.length === 0;
     if (good) { state.outfit = { ...outfit }; save(); }
     paint(good ? "cheer" : ["stilettos", "platforms"].includes(outfit.feet) ? "topple" : "wobble");
