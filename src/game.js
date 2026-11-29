@@ -112,6 +112,17 @@ function confetti(n = 90) {
   }
 }
 
+
+/* ---- save info post-it ---------------------------------------- */
+function saveNote() {
+  return `<aside class="postit" aria-label="How saving works"><b>📌 Heads up: how saving works</b>
+    <ul><li>Your progress saves on <b>this device and browser only</b>. Switch devices and you start again.</li>
+    <li>Private or incognito windows forget everything when you close them.</li>
+    <li>Clearing your browser data wipes your progress.</li>
+    <li>Leave halfway through a stage and you'll restart that stage. Finished stages stay done.</li>
+    <li>Nothing is sent to your uni. Your certificate is your proof, so download it!</li></ul></aside>`;
+}
+
 /* =====================================================================
    SCREENS
    ===================================================================== */
@@ -125,6 +136,7 @@ function titleScreen() {
     <div class="row" style="justify-content:center">
       <button class="btn big blue" id="go">${state.started ? "Continue" : "Start"} →</button>
     </div>
+    ${saveNote()}
     <p class="muted" style="max-width:480px">Four stages: before prac, during prac, the supervisor visit and after prac. Get every stage 100% right to earn your Prac Ready certificate. Replay as many times as you like.</p>
   </div>`;
   $("#go").onclick = () => state.started ? mapScreen() : creatorScreen();
@@ -172,6 +184,7 @@ function mapScreen() {
       <button class="btn white small" id="look">Change my look</button>
       <button class="btn white small" id="home">Title screen</button>
     </div>
+    ${saveNote()}
     <div class="center" style="margin-top:18px"><button class="linkbtn" id="reset">Reset all progress</button></div>`;
   $$(".stage-card").forEach(b => b.onclick = () => startStage(+b.dataset.i));
   $("#look").onclick = creatorScreen;

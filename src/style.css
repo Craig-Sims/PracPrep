@@ -167,3 +167,8 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pill{border:3px solid var(--ink);border-radius:999px;padding:8px 14px;background:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .pill[aria-pressed="true"]{background:var(--blue);color:#fff}
+.postit{position:relative;max-width:440px;margin:22px auto 6px;background:#FFE98A;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  padding:20px 18px 14px;text-align:left;font-size:15px;transform:rotate(-1.5deg)}
+.postit::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(47,111,222,.35);
+  border:2px solid rgba(22,22,22,.35);transform:rotate(2deg)}
+.postit ul{margin:8px 0 0;padding-left:18px}.postit li{margin:5px 0}
