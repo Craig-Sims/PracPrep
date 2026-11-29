@@ -185,6 +185,36 @@ const STAGES = [
       },
       {
         type: "sort",
+        title: "Can My Mentor Ask Me To...?",
+        prompt: "Your mentor asks you to do a few things. Which are fair enough, and which are not your job?",
+        bins: [
+          { id: "yes", label: "Fair enough" },
+          { id: "no",  label: "Not your job" }
+        ],
+        items: [
+          { text: "Do the photocopying for tomorrow's lesson", bin: "yes",
+            reaction: "Welcome to teaching. The photocopier will become your closest colleague." },
+          { text: "Spend a session observing another teacher's class", bin: "yes",
+            reaction: "Watching other teachers is one of the best ways to build your toolkit." },
+          { text: "Run the attendance roll to the office during class", bin: "yes",
+            reaction: "Your mentor stays with the class, you learn where everything is. Everyone wins." },
+          { text: "Help set up for the sports carnival", bin: "yes",
+            reaction: "Being part of the whole school is part of the job, and part of your assessment." },
+          { text: "Prepare resources and set up the room for a lesson", bin: "yes",
+            reaction: "Constructive, experience-building and very teacher-ish." },
+          { text: "Mind the class alone while they duck out for coffee", bin: "no",
+            reaction: "You can't be left alone with students. Your mentor keeps duty of care." },
+          { text: "Wash their car in the staff car park", bin: "no",
+            reaction: "It's very shiny. It's also nothing to do with teaching." },
+          { text: "Pick up their kids from school on your way home", bin: "no",
+            reaction: "Placement is about learning to teach, not covering your mentor's personal life." },
+          { text: "Write the whole class's report cards on your own", bin: "no",
+            reaction: "Helping with reporting under guidance is fine. Doing their reports for them is not." }
+        ],
+        why: "Mentors can ask you to do anything constructive that builds your experience as a teacher. They can't hand over duty of care or use you for personal errands. If you're unsure, talk to your supervisor."
+      },
+      {
+        type: "sort",
         title: "Allowed on Prac?",
         prompt: "Sort these into the right pile.",
         bins: [
@@ -305,14 +335,16 @@ const STAGES = [
         title: "Who Books the Visit?",
         prompt: "You've been given a university supervisor. Who organises when they come to watch you teach?",
         options: [
-          { text: "Nobody. They'll just turn up.", correct: false, face: "shocked",
-            reaction: "They're waiting for your email. You're waiting for their visit. It's now Week 3." },
-          { text: "You do: contact them early, send your teaching timetable and the lessons you'd like observed, and keep in touch", correct: true, face: "happy",
+          { text: "The day before you'd like them to come", correct: false, face: "shocked",
+            reaction: "Supervisors look after lots of students across lots of schools. Their diary filled up in Week 1." },
+          { text: "On Day 1: email them your teaching timetable and the lessons you'd like observed, then keep in touch", correct: true, face: "happy",
             reaction: "Organised and proactive. Your supervisor has already decided they like you." },
+          { text: "Nobody. They'll just turn up.", correct: false, face: "unimpressed",
+            reaction: "They're waiting for your email. You're waiting for their visit. It's now Week 3." },
           { text: "Your mentor will sort it out", correct: false, face: "unimpressed",
             reaction: "Your mentor is teaching 26 kids. It's your job." }
         ],
-        why: "Organising supervision visits is your responsibility. Get in touch as soon as you can and stay in contact for the whole placement."
+        why: "Organising supervision visits is your responsibility. Contact your supervisor on Day 1 with your timetable and preferred lessons, and stay in touch for the whole placement."
       },
       {
         type: "sort",
