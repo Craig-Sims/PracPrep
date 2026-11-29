@@ -254,8 +254,12 @@ const STAGES = [
           { id: "no",  label: "Absolutely not" }
         ],
         items: [
-          { text: "Clearances (like your Working with Children Check) current and in your teaching file", bin: "yes",
-            reaction: "No valid clearance means no prac. It would be the shortest placement in history. About four minutes." },
+          { text: "Department of Education Nationally Coordinated Criminal History Check (NCCHC)", bin: "yes",
+            reaction: "No NCCHC, no placement in WA. It would be the shortest prac in history. About four minutes." },
+          { text: "A current Working with Children Check", bin: "yes",
+            reaction: "Required before you set foot in a WA classroom, and it lives in your teaching file." },
+          { text: "Your Sonia onboarding form, including the Code of Conduct and confidentiality", bin: "yes",
+            reaction: "Sonia opens around the start of the study period. Do it as soon as it does, not the night before." },
           { text: "Read the Professional Experience Handbook, including how you're assessed", bin: "yes",
             reaction: "The handbook answers 90% of the questions you're about to email your mentor at midnight." },
           { text: "Contacted the school before your placement starts", bin: "yes",
@@ -271,7 +275,7 @@ const STAGES = [
           { text: "Followed your future students on TikTok, for research", bin: "no",
             reaction: "That's not research. That's a meeting with the principal." }
         ],
-        why: "Prac starts before you arrive: current clearances, the handbook, contacting the school and a teaching file that's ready to show."
+        why: "In WA you need your NCCHC, a Working with Children Check and your Sonia onboarding form before you can start. Then read the handbook, contact the school and get your teaching file ready."
       },
       {
         type: "choice",
@@ -543,6 +547,28 @@ const STAGES = [
     subtitle: "Being assessed",
     icon: "clipboard-check",
     levels: [
+      {
+        type: "sort",
+        title: "What's Being Assessed?",
+        prompt: "Your mentor and supervisor rate your professionalism on the assessment form. What's actually on it?",
+        bins: [
+          { id: "yes", label: "On the form" },
+          { id: "no",  label: "Not on the form" }
+        ],
+        items: [
+          { text: "Punctuality", bin: "yes", reaction: "Every late arrival gets noticed, and it goes on the form." },
+          { text: "Personal presentation", bin: "yes", reaction: "That's why the shower and the closed-in shoes mattered." },
+          { text: "Initiative", bin: "yes", reaction: "Don't wait to be told. Offer to help, ask what's next." },
+          { text: "Respect for the school's vision, values and approaches", bin: "yes", reaction: "You're a guest in their school. Teach their way." },
+          { text: "Plans to your mentor at least 24 hours before the lesson", bin: "yes", reaction: "It's literally its own line on the form." },
+          { text: "Reflective practice", bin: "yes", reaction: "Thinking about what worked, what didn't and what you'll change." },
+          { text: "Joining in with duties beyond teaching", bin: "yes", reaction: "Yard duty, staff meetings, the sports carnival: it all counts." },
+          { text: "How many coffees you buy your mentor", bin: "no", reaction: "Lovely gesture. Zero marks." },
+          { text: "How expensive your shoes are", bin: "no", reaction: "Closed-in and tidy is all that matters. Nobody's checking the label." },
+          { text: "How many students follow you on TikTok", bin: "no", reaction: "Hopefully none. That's a different conversation entirely." }
+        ],
+        why: "Each professionalism aspect is rated Above Satisfactory, Satisfactory, Insufficient Opportunity or Unsatisfactory, and each Graduate Teacher Standard is rated Competent or Not Yet Competent."
+      },
       {
         type: "choice",
         speaker: "you",
